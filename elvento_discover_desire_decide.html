@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELVENTO — Discover. Desire. Decide.</title>
+    <meta name="description" content="ELVENTO je výběrová platforma a affiliate produktový katalog. Objevujte pečlivě vybrané produkty z ověřených obchodů.">
+
+    <!-- Google Fonts: Cormorant Garamond (nadpisy, logo) & Inter (běžný text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#101B2B',
+                            light: '#18283F',
+                            dark: '#0A121D',
+                        },
+                        gold: {
+                            DEFAULT: '#C5A875',
+                            light: '#D8C29D',
+                            dark: '#A88C5B',
+                        },
+                        ivory: {
+                            DEFAULT: '#F7F5F0',
+                            dark: '#ECE8DF',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Vlastní jemné styly pro prémiový dojem -->
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #101B2B;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Skrytí scrollbaru u horizontální lišty kategorií na mobilu */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Jemný hover efekt pro produktové karty */
+        .catalog-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .catalog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -12px rgba(16, 27, 43, 0.12);
+        }
+        /* Animace modálního okna */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.97) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-navy overflow-x-hidden selection:bg-gold/30 selection:text-navy">
+
+    <!-- ==================== 1. NAVIGACE ==================== -->
+    <header id="navbar" class="sticky top-0 z-40 w-full bg-navy/95 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-gold font-medium hover:text-gold-light transition-colors">
+                    ELVENTO
+                </a>
+
+                <!-- Desktop Navigace -->
+                <nav class="hidden md:flex items-center space-x-10 text-sm tracking-widest uppercase">
+                    <a href="#katalog" class="text-ivory/85 hover:text-gold transition-colors py-2">Katalog</a>
+                    <a href="#kategorie" class="text-ivory/85 hover:text-gold transition-colors py-2">Kategorie</a>
+                    <a href="#o-elvento" class="text-ivory/85 hover:text-gold transition-colors py-2">O ELVENTO</a>
+                    <a href="#kontakt" class="text-ivory/85 hover:text-gold transition-colors py-2">Kontakt</a>
+                </nav>
+
+                <!-- Mobilní hamburger tlačítko -->
+                <button id="mobile-menu-btn" type="button" aria-label="Otevřít menu" class="md:hidden p-2.5 rounded-lg text-gold hover:bg-navy-light focus:outline-none transition-colors">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobilní menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-dark border-t border-gold/15">
+            <div class="px-4 py-5 space-y-2 text-center uppercase tracking-widest text-sm">
+                <a href="#katalog" class="mobile-link block py-3 text-ivory/90 hover:text-gold hover:bg-navy-light rounded-lg transition-colors">Katalog</a>
+                <a href="#kategorie" class="mobile-link block py-3 text-ivory/90 hover:text-gold hover:bg-navy-light rounded-lg transition-colors">Kategorie</a>
+                <a href="#o-elvento" class="mobile-link block py-3 text-ivory/90 hover:text-gold hover:bg-navy-light rounded-lg transition-colors">O ELVENTO</a>
+                <a href="#kontakt" class="mobile-link block py-3 text-ivory/90 hover:text-gold hover:bg-navy-light rounded-lg transition-colors">Kontakt</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SEKCE ==================== -->
+    <section class="relative bg-navy text-ivory py-24 sm:py-32 lg:py-40 overflow-hidden">
+        <!-- Jemný dekorativní rám na pozadí -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-10">
+            <div class="w-[600px] h-[600px] rounded-full border border-gold blur-[1px]"></div>
+        </div>
+        <div class="pointer-events-none absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold mb-6 font-medium">
+                Výběrový produktový katalog
+            </p>
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-[0.18em] text-gold font-medium mb-6">
+                ELVENTO
+            </h1>
+            <p class="font-serif italic text-xl sm:text-2xl lg:text-3xl text-ivory/90 tracking-wide mb-8">
+                Discover. Desire. Decide.
+            </p>
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-ivory/70 leading-relaxed mb-12 font-light">
+                Pečlivě vybírané produkty z ověřených internetových obchodů na jednom místě. 
+                Žádný zbytečný šum — jen inspirace, kvalita a přímá cesta k prověřeným partnerům.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#katalog" class="w-full sm:w-auto px-9 py-4 bg-gold text-navy font-medium text-xs sm:text-sm uppercase tracking-[0.2em] rounded-full hover:bg-gold-light transition-all shadow-lg shadow-gold/10">
+                    Prozkoumat katalog
+                </a>
+                <a href="#o-elvento" class="w-full sm:w-auto px-9 py-4 border border-gold/40 text-gold text-xs sm:text-sm uppercase tracking-[0.2em] rounded-full hover:border-gold hover:bg-gold/10 transition-all">
+                    Jak to funguje
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3 & 4. FILTRY A VYHLEDÁVÁNÍ ==================== -->
+    <section id="kategorie" class="bg-ivory border-b border-navy/10 sticky top-20 z-30 backdrop-blur-md bg-ivory/95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Horizontální filtrovací lišta kategorií -->
+                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                    <!-- Tlačítka generuje JS -->
+                </div>
+
+                <!-- Real-time vyhledávání -->
+                <div class="relative w-full lg:w-80 flex-shrink-0">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-navy/40" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+                    </svg>
+                    <input 
+                        id="search-input" 
+                        type="text" 
+                        placeholder="Hledat v katalogu..." 
+                        class="w-full pl-11 pr-10 py-2.5 bg-white border border-navy/15 rounded-full text-sm text-navy placeholder-navy/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                    >
+                    <button id="clear-search" type="button" aria-label="Vymazat hledání" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-navy/40 hover:text-navy p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PRODUKTOVÝ KATALOG ==================== -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        
+        <!-- Hlavička katalogu + informační štítek -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-gold-dark font-medium mb-2">
+                    Připravovaná kolekce
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-navy font-medium">
+                    Katalog produktů
+                </h2>
+            </div>
+            <div class="inline-flex items-center gap-2.5 bg-white border border-gold/40 px-4 py-2.5 rounded-full text-xs text-navy/80 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span>Ukázková verze katalogu &middot; <strong id="results-count" class="font-semibold text-navy">8</strong> slotů</span>
+            </div>
+        </div>
+
+        <!-- Mřížka karet -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Karty se vykreslí dynamicky pomocí JavaScriptu z pole catalogItems -->
+        </div>
+
+        <!-- Stav bez výsledků -->
+        <div id="empty-state" class="hidden text-center py-20 px-4">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-ivory-dark flex items-center justify-center text-navy/40">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl text-navy mb-2">Žádný slot neodpovídá hledání</h3>
+            <p class="text-sm text-navy/60 mb-6">Zkuste upravit hledaný výraz nebo přepnout kategorii na „Vše“.</p>
+            <button id="reset-filters-btn" type="button" class="px-6 py-2.5 bg-navy text-ivory text-xs uppercase tracking-widest rounded-full hover:bg-navy-light transition-colors">
+                Zobrazit vše
+            </button>
+        </div>
+
+    </main>
+
+    <!-- ==================== 7. O ELVENTO ==================== -->
+    <section id="o-elvento" class="bg-navy text-ivory py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <p class="text-xs uppercase tracking-[0.3em] text-gold mb-3">O projektu</p>
+                <h2 class="font-serif text-3xl sm:text-5xl text-ivory font-medium mb-6">
+                    Nejsme e-shop. Jsme váš výběrový průvodce.
+                </h2>
+                <p class="text-ivory/70 text-sm sm:text-base leading-relaxed font-light">
+                    ELVENTO nevlastní sklad, nezpracovává platby ani neposílá balíky. 
+                    Naším cílem je vyhledávat kvalitní a zajímavé produkty z ověřených obchodů, 
+                    přehledně je představit a přesměrovat vás přímo na stránku obchodníka, 
+                    kde nákup proběhne bezpečně a se všemi zárukami.
+                </p>
+            </div>
+
+            <!-- 3 pilíře sloganu -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <div class="p-8 rounded-2xl bg-navy-light/60 border border-gold/20 text-center">
+                    <span class="font-serif text-gold text-4xl block mb-4">01</span>
+                    <h3 class="font-serif text-2xl tracking-wide text-ivory mb-3">Discover</h3>
+                    <p class="text-sm text-ivory/65 leading-relaxed font-light">
+                        Objevte pečlivě roztříděné produkty napříč elektronikou, módou, domácností i herním příslušenstvím.
+                    </p>
+                </div>
+                <div class="p-8 rounded-2xl bg-navy-light/60 border border-gold/20 text-center">
+                    <span class="font-serif text-gold text-4xl block mb-4">02</span>
+                    <h3 class="font-serif text-2xl tracking-wide text-ivory mb-3">Desire</h3>
+                    <p class="text-sm text-ivory/65 leading-relaxed font-light">
+                        Prohlédněte si čisté přehledy bez rušivé reklamy a vyberte si to, co skutečně odpovídá vašemu stylu.
+                    </p>
+                </div>
+                <div class="p-8 rounded-2xl bg-navy-light/60 border border-gold/20 text-center">
+                    <span class="font-serif text-gold text-4xl block mb-4">03</span>
+                    <h3 class="font-serif text-2xl tracking-wide text-ivory mb-3">Decide</h3>
+                    <p class="text-sm text-ivory/65 leading-relaxed font-light">
+                        Rozhodněte se v klidu a dokončete nákup přímo u ověřeného partnerského obchodníka se standardní zárukou.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. KONTAKT ==================== -->
+    <section id="kontakt" class="bg-ivory py-20 sm:py-24 border-b border-navy/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-xs uppercase tracking-[0.3em] text-gold-dark mb-3">Spojte se s námi</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-navy font-medium mb-6">
+                Kontakt
+            </h2>
+            <p class="text-sm sm:text-base text-navy/70 mb-10 leading-relaxed">
+                Máte dotaz k projektu ELVENTO nebo zájem o budoucí partnerskou spolupráci? 
+                Napište nám přímo na náš e-mail.
+            </p>
+
+            <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-white p-3 sm:pl-7 rounded-2xl sm:rounded-full border border-navy/10 shadow-sm max-w-full">
+                <a href="mailto:elvento.team@gmail.com" class="font-medium text-navy hover:text-gold-dark transition-colors text-base sm:text-lg px-2 break-all">
+                    elvento.team@gmail.com
+                </a>
+                <button 
+                    id="copy-email-btn" 
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-navy text-gold text-xs uppercase tracking-widest rounded-xl sm:rounded-full hover:bg-navy-light transition-all cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                    </svg>
+                    <span>Zkopírovat e-mail</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. PATIČKA & TRANSPARENTNOST ==================== -->
+    <footer class="bg-navy-dark text-ivory/70 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-gold/15">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-2xl tracking-[0.22em] text-gold block mb-1">ELVENTO</span>
+                    <span class="font-serif italic text-sm text-ivory/50">Discover. Desire. Decide.</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest">
+                    <a href="#katalog" class="hover:text-gold transition-colors">Katalog</a>
+                    <a href="#kategorie" class="hover:text-gold transition-colors">Kategorie</a>
+                    <a href="#o-elvento" class="hover:text-gold transition-colors">O ELVENTO</a>
+                    <a href="#kontakt" class="hover:text-gold transition-colors">Kontakt</a>
+                </div>
+            </div>
+
+            <!-- Transparentní prohlášení o affiliate odkazech -->
+            <div class="pt-8 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
+                <p class="text-xs text-ivory/50 max-w-3xl leading-relaxed">
+                    <strong class="text-gold/80 font-medium">Informace o partnerských odkazech:</strong> 
+                    Web ELVENTO je affiliate produktový katalog. Po spuštění spolupráce s ověřenými obchody bude obsahovat 
+                    partnerské (affiliate) odkazy. Pokud jejich prostřednictvím uskutečníte nákup, může ELVENTO získat 
+                    provizi od obchodníka. Pro vás jako zákazníka to nikdy neznamená žádné navýšení ceny.
+                </p>
+                <p class="text-xs text-ivory/40 whitespace-nowrap">
+                    &copy; 2026 ELVENTO. Všechna práva vyhrazena.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. MODAL (DETAIL PRODUKTU) ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-animate relative w-full max-w-2xl bg-ivory rounded-3xl shadow-2xl border border-gold/30 overflow-hidden max-h-[90vh] overflow-y-auto">
+            
+            <!-- Zavírací tlačítko -->
+            <button id="close-modal-btn" type="button" aria-label="Zavřít detail" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy/80 text-ivory hover:bg-navy hover:text-gold flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Vizuální náhled slotu -->
+                <div class="bg-navy p-8 flex flex-col items-center justify-center text-center min-h-[220px] md:min-h-[360px] border-b md:border-b-0 md:border-r border-gold/20">
+                    <span id="modal-category-badge" class="text-[11px] uppercase tracking-[0.25em] text-gold border border-gold/40 px-3 py-1 rounded-full mb-5">
+                        Kategorie
+                    </span>
+                    <div id="modal-icon" class="text-gold mb-4">
+                        <!-- SVG ikona z JS -->
+                    </div>
+                    <p class="font-serif italic text-ivory/70 text-sm">Ukázkový produktový slot</p>
+                </div>
+
+                <!-- Informace o slotu -->
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-gold-dark bg-gold/15 px-2.5 py-1 rounded-full mb-3">
+                            Připravovaná nabídka
+                        </span>
+                        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl text-navy font-medium mb-3">
+                            Název slotu
+                        </h3>
+                        <p id="modal-description" class="text-sm text-navy/75 leading-relaxed mb-6">
+                            Popis slotu...
+                        </p>
+
+                        <!-- Info box o obchodním modelu -->
+                        <div class="bg-white border border-navy/10 rounded-xl p-4 mb-6 text-xs text-navy/70 leading-relaxed">
+                            <strong class="text-navy block mb-1">Jak nákup probíhá:</strong>
+                            ELVENTO zboží neprodává přímo. Po schválení partnerského programu vás toto tlačítko přesměruje přímo na web ověřeného obchodníka.
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-navy/60 mb-4 pb-3 border-b border-navy/10">
+                            <span>Cena:</span>
+                            <span class="font-medium text-navy">Cena u partnera po spuštění</span>
+                        </div>
+
+                        <button id="modal-partner-btn" type="button" class="w-full py-3.5 px-6 bg-navy text-gold text-xs uppercase tracking-[0.2em] font-medium rounded-full hover:bg-navy-light transition-all cursor-pointer flex items-center justify-center gap-2">
+                            <span>Přejít k obchodníkovi (Ukázka)</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFIKACE ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[90vw]">
+        <div class="bg-navy text-ivory px-6 py-3.5 rounded-full shadow-2xl border border-gold/40 flex items-center gap-3 text-sm">
+            <span class="w-2 h-2 rounded-full bg-gold flex-shrink-0"></span>
+            <span id="toast-message">Notifikace</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /**
+         * Přehledné pole objektů catalogItems pro snadnou budoucí správu katalogu.
+         * Po schválení affiliate partnerů stačí nahradit hodnoty u jednotlivých položek:
+         * - nazev: Skutečný název produktu
+         * - kategorie: Jedna z kategorií v poli `categories`
+         * - popis: Krátký a výstižný popis produktu
+         * - obrazek: URL adresa obrázku (aktuálně null pro ukázkový vizuál bez falešných fotek)
+         * - partner: Název partnerského e-shopu (např. "Megapixel", "Notino"...)
+         * - affiliateUrl: Skutečný partnerský odkaz (aktuálně null)
+         * - isDemo: Nastavit na `false`, jakmile půjde o skutečnou nabídku
+         */
+        const catalogItems = [
+            {
+                id: 1,
+                nazev: "Výběrová elektronika",
+                kategorie: "Elektronika",
+                popis: "Slot připravený pro bezdrátová sluchátka, chytré doplňky a minimalistickou techniku od ověřených partnerů.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 2,
+                nazev: "Nadčasová móda",
+                kategorie: "Móda",
+                popis: "Slot připravený pro kvalitní oblečení, obuv a stylové kousky z českých i zahraničních módních e-shopů.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 3,
+                nazev: "Designová domácnost",
+                kategorie: "Domácnost",
+                popis: "Slot připravený pro interiérové doplňky, osvětlení a praktické věci pro moderní a útulný domov.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 4,
+                nazev: "Osobní doplňky",
+                kategorie: "Doplňky",
+                popis: "Slot připravený pro hodinky, peněženky, batohy a další elegantní doplňky pro každodenní nošení.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 5,
+                nazev: "Sport a pohyb",
+                kategorie: "Sport",
+                popis: "Slot připravený pro sportovní vybavení, funkční oblečení a doplňky pro aktivní životní styl.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 6,
+                nazev: "Gaming a setup",
+                kategorie: "Gaming",
+                popis: "Slot připravený pro herní myši, mechanické klávesnice, monitory a čisté příslušenství ke stolu.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 7,
+                nazev: "Prémiová kosmetika",
+                kategorie: "Kosmetika",
+                popis: "Slot připravený pro parfémy, péči o pleť a vybranou kosmetiku od prověřených obchodníků.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            },
+            {
+                id: 8,
+                nazev: "Další zajímavé objevy",
+                kategorie: "Další",
+                popis: "Slot připravený pro originální dárky, chytré vychytávky a speciální produkty mimo hlavní kategorie.",
+                obrazek: null,
+                partner: "Bude doplněno po schválení",
+                affiliateUrl: null,
+                isDemo: true
+            }
+        ];
+
+        // Seznam všech kategorií pro filtrovací lištu
+        const categories = [
+            "Vše",
+            "Elektronika",
+            "Móda",
+            "Domácnost",
+            "Doplňky",
+            "Sport",
+            "Gaming",
+            "Kosmetika",
+            "Další"
+        ];
+
+        // Minimalistické SVG ikony pro ukázkové sloty
+        const categoryIcons = {
+            "Elektronika": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+            "Móda": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>`,
+            "Domácnost": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+            "Doplňky": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+            "Sport": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+            "Gaming": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+            "Kosmetika": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`,
+            "Další": `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>`
+        };
+
+        // Stav aplikace
+        let activeCategory = "Vše";
+        let searchQuery = "";
+        let toastTimeout = null;
+
+        // DOM reference
+        const categoryFiltersEl = document.getElementById("category-filters");
+        const catalogGridEl = document.getElementById("catalog-grid");
+        const searchInputEl = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const resultsCountEl = document.getElementById("results-count");
+        const emptyStateEl = document.getElementById("empty-state");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+        // Modal reference
+        const modalEl = document.getElementById("product-modal");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const modalTitleEl = document.getElementById("modal-title");
+        const modalDescEl = document.getElementById("modal-description");
+        const modalCatBadgeEl = document.getElementById("modal-category-badge");
+        const modalIconEl = document.getElementById("modal-icon");
+        const modalPartnerBtn = document.getElementById("modal-partner-btn");
+
+        // Mobilní menu reference
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconOpen = document.getElementById("icon-open");
+        const iconClose = document.getElementById("icon-close");
+
+        // Toast notifikace funkce
+        function showToast(message) {
+            const toastEl = document.getElementById("toast");
+            const toastMessageEl = document.getElementById("toast-message");
+            toastMessageEl.textContent = message;
+
+            toastEl.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+            toastEl.classList.add("opacity-100", "translate-y-0");
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove("opacity-100", "translate-y-0");
+                toastEl.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+            }, 3500);
+        }
+
+        // Vykreslení filtrovacích tlačítek kategorií
+        function renderCategoryButtons() {
+            categoryFiltersEl.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                const activeClasses = isActive
+                    ? "bg-navy text-gold border-navy shadow-sm"
+                    : "bg-white text-navy/75 border-navy/15 hover:border-gold hover:text-navy";
+
+                return `
+                    <button 
+                        type="button" 
+                        data-category="${cat}"
+                        class="category-btn flex-shrink-0 px-4 py-2 rounded-full text-xs uppercase tracking-widest border transition-all cursor-pointer ${activeClasses}"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".category-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeCategory = btn.dataset.category;
+                    renderCategoryButtons();
+                    renderCatalog();
+                });
+            });
+        }
+
+        // Vykreslení karet katalogu
+        function renderCatalog() {
+            const normalizedQuery = searchQuery.trim().toLowerCase();
+
+            const filteredItems = catalogItems.filter(item => {
+                const matchesCategory = activeCategory === "Vše" || item.kategorie === activeCategory;
+                const matchesSearch = !normalizedQuery ||
+                    item.nazev.toLowerCase().includes(normalizedQuery) ||
+                    item.popis.toLowerCase().includes(normalizedQuery) ||
+                    item.kategorie.toLowerCase().includes(normalizedQuery);
+
+                return matchesCategory && matchesSearch;
+            });
+
+            resultsCountEl.textContent = filteredItems.length;
+
+            if (filteredItems.length === 0) {
+                catalogGridEl.innerHTML = "";
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+
+            emptyStateEl.classList.add("hidden");
+
+            catalogGridEl.innerHTML = filteredItems.map(item => {
+                const icon = categoryIcons[item.kategorie] || categoryIcons["Další"];
+                const visualBlock = item.obrazek
+                    ? `<img src="${item.obrazek}" alt="${item.nazev}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+                    : `<div class="w-full h-full bg-navy flex flex-col items-center justify-center p-6 text-center transition-colors group-hover:bg-navy-light">
+                           <div class="text-gold/90 mb-3 transition-transform duration-300 group-hover:scale-110">${icon}</div>
+                           <span class="text-[10px] uppercase tracking-[0.25em] text-ivory/50">Ukázkový slot</span>
+                       </div>`;
+
+                return `
+                    <article 
+                        data-id="${item.id}" 
+                        class="catalog-card group bg-white rounded-2xl border border-navy/10 overflow-hidden flex flex-col cursor-pointer"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Zobrazit detail: ${item.nazev}"
+                    >
+                        <!-- Horní vizuální část -->
+                        <div class="relative h-52 w-full overflow-hidden">
+                            ${visualBlock}
+                            <span class="absolute top-3 left-3 px-2.5 py-1 bg-gold/95 text-navy text-[9px] font-semibold uppercase tracking-[0.18em] rounded-full shadow-sm">
+                                Připravovaná nabídka
+                            </span>
+                        </div>
+
+                        <!-- Obsah karty -->
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-gold-dark font-medium mb-2">
+                                ${item.kategorie}
+                            </span>
+                            <h3 class="font-serif text-2xl text-navy font-medium mb-2.5 leading-snug group-hover:text-gold-dark transition-colors">
+                                ${item.nazev}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-navy/65 leading-relaxed mb-6 flex-grow font-light">
+                                ${item.popis}
+                            </p>
+
+                            <!-- Spodní řádek místo falešné ceny -->
+                            <div class="pt-4 border-t border-navy/10 flex items-center justify-between gap-2 text-xs">
+                                <span class="text-navy/55 italic">Cena u partnera po spuštění</span>
+                                <span class="text-navy font-medium group-hover:text-gold-dark transition-colors whitespace-nowrap">
+                                    Detail &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            // Připojení click / keyboard událostí na karty
+            document.querySelectorAll(".catalog-card").forEach(card => {
+                card.addEventListener("click", () => openModal(Number(card.dataset.id)));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openModal(Number(card.dataset.id));
+                    }
+                });
+            });
+        }
+
+        // Otevření modálního okna s detailem slotu
+        function openModal(itemId) {
+            const item = catalogItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            modalTitleEl.textContent = item.nazev;
+            modalDescEl.textContent = item.popis;
+            modalCatBadgeEl.textContent = item.kategorie;
+            modalIconEl.innerHTML = categoryIcons[item.kategorie] || categoryIcons["Další"];
+
+            modalPartnerBtn.onclick = () => {
+                if (item.affiliateUrl) {
+                    window.open(item.affiliateUrl, "_blank", "noopener,noreferrer");
+                } else {
+                    showToast("Připravovaný partnerský odkaz – aktivujeme jej po schválení affiliate partnera.");
+                }
+            };
+
+            modalEl.classList.remove("hidden");
+            modalEl.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        // Zavření modálního okna
+        function closeModal() {
+            modalEl.classList.add("hidden");
+            modalEl.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Event listenery
+        searchInputEl.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !searchQuery);
+            renderCatalog();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInputEl.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderCatalog();
+            searchInputEl.focus();
+        });
+
+        resetFiltersBtn.addEventListener("click", () => {
+            activeCategory = "Vše";
+            searchQuery = "";
+            searchInputEl.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderCategoryButtons();
+            renderCatalog();
+        });
+
+        closeModalBtn.addEventListener("click", closeModal);
+        modalEl.addEventListener("click", (e) => {
+            if (e.target === modalEl) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modalEl.classList.contains("hidden")) {
+                closeModal();
+            }
+        });
+
+        // Mobilní menu přepínání
+        mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            mobileMenu.classList.toggle("hidden", !isHidden);
+            iconOpen.classList.toggle("hidden", isHidden);
+            iconClose.classList.toggle("hidden", !isHidden);
+        });
+
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                iconOpen.classList.remove("hidden");
+                iconClose.classList.add("hidden");
+            });
+        });
+
+        // Kopírování e-mailu do schránky (bezpečná metoda kompatibilní s iFrame)
+        document.getElementById("copy-email-btn").addEventListener("click", () => {
+            const email = "elvento.team@gmail.com";
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            tempInput.setAttribute("readonly", "");
+            tempInput.style.position = "absolute";
+            tempInput.style.left = "-9999px";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("E-mail elvento.team@gmail.com byl zkopírován do schránky.");
+            } catch (err) {
+                showToast("E-mail: elvento.team@gmail.com");
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Inicializace při načtení stránky
+        renderCategoryButtons();
+        renderCatalog();
+    </script>
+</body>
+</html>
