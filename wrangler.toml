@@ -1,17 +1,17 @@
-name = "elvento-api"
+name = "store"
 main = "worker/index.js"
 compatibility_date = "2026-12-29"
 
 [[kv_namespaces]]
 binding = "SESSIONS"
-id = "DOPLN_KV_NAMESPACE_ID"
+id = "59ebdb698235484a8216ae0632501b9c"
 
 [vars]
 GITHUB_OWNER = "Elvento-cz"
 GITHUB_REPO = "store"
 GITHUB_BRANCH = "main"
 CATALOG_PATH = "data/catalog.json"
-GITHUB_CALLBACK_URL = "https://DOPLN-WORKER-URL/auth/callback"
+GITHUB_CALLBACK_URL = "https://store.sasha2010-03-06.workers.dev/auth/callback"
 ADMIN_URL = "https://elvento-cz.github.io/store/admin/"
 ALLOWED_ORIGIN = "https://elvento-cz.github.io"
 ADMIN_GITHUB_USERS = "DOPLN_GITHUB_LOGIN"
